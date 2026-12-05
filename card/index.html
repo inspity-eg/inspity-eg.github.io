@@ -1,0 +1,47 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Inspity | الكارت الرقمي</title><meta name="theme-color" content="#0b0b0c"><meta name="description" content="كارت رقمي بلمسة NFC من Inspity"><meta property="og:title" content="Inspity | الكارت الرقمي"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%276%27 fill=%27%230b0b0c%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-weight=%27bold%27 text-anchor=%27middle%27 fill=%27%23e8ff3a%27%3EI%3C/text%3E%3C/svg%3E"><link rel="stylesheet" href="style.css"></head><body>
+<div class="wrap">
+<div id="only" style="display:none"><div class="phone" style="margin:40px auto"><div id="ph3"></div></div></div>
+<div id="all">
+<header class="nav"><div class="logo">INSP<b>I</b>TY</div><button class="tog" id="tog" type="button">فاتح / داكن</button></header>
+<div class="hero"><div><div class="eyebrow">NFC + DIGITAL CARD</div><h1>كارتك بيتفتح <em>بلمسة</em> واحدة</h1><p class="lead">كارت NFC مطبوع من Inspity، وصفحة رقمية بتتحدث في أي وقت: أرقامك وروابطك وQR وإمضاء إيميل وخلفية زووم، كله من نفس البيانات.</p><div class="row"><a class="btn" href="#build">جرّب كارتك</a><a class="btn ghost" href="#how">إزاي بيشتغل</a></div></div>
+<div class="phone"><div id="ph"></div></div></div>
+<section id="how"><h2>إزاي بيشتغل</h2><p class="sub">ثلاث خطوات والكارت جاهز.</p><div class="grid3">
+<div class="cell"><div class="n">١</div><h4>تصمم صفحتك</h4><p>تكتب بياناتك وتختار الشكل واللون، وتشوف الكارت قدامك.</p></div>
+<div class="cell"><div class="n">٢</div><h4>نطبع كارت NFC</h4><p>الكارت الفيزيكال بلوجو شركتك، ومربوط برابط صفحتك.</p></div>
+<div class="cell"><div class="n">٣</div><h4>تقرّبه من أي موبايل</h4><p>الصفحة تفتح فورا، والعميل يحفظ رقمك أو يبعتلك بياناته.</p></div></div></section>
+<section id="build"><h2>جرّب كارتك</h2><p class="sub">اكتب بياناتك والكارت يتغير مباشرة.</p>
+<div class="builder"><form onsubmit="return false">
+<div id="acct" class="resbox" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="note">مسجّل الدخول: <b id="acct_email" dir="ltr"></b></span><span class="row" style="margin:0"><input id="cp_pw" type="password" autocomplete="new-password" placeholder="كلمة سر جديدة" style="min-height:40px;width:150px"><button class="btn ghost" id="cp_ok" type="button" style="min-height:40px">تغيير</button><button class="btn ghost" id="logout" type="button" style="min-height:40px">خروج</button></span></div>
+<div id="auth" class="resbox"><div class="tabs" style="margin-bottom:10px"><button type="button" id="t_new" class="on">حساب جديد</button><button type="button" id="t_login">دخول</button></div>
+<div class="two"><label>إيميل الحساب (للدخول فقط، مش بيظهر على الكارت)<input id="a_email" type="email" dir="ltr" autocomplete="username"></label><label>كلمة السر<input id="a_pw" type="password" dir="ltr" autocomplete="current-password"></label></div>
+<p class="note" id="a_note">كلمة السر ٨ حروف على الأقل. بتتخزن مشفرة (hash + salt) مش نص عادي.</p>
+<div class="row" style="margin-top:8px"><button class="btn" id="btn_login" type="button" style="display:none">دخول</button><a href="#build" id="forgot" style="display:none;align-self:center" onclick="return false">نسيت كلمة السر؟</a></div>
+<div id="resetbox" style="display:none;margin-top:10px"><div class="row" style="margin:0"><button class="btn ghost" id="r_send" type="button">ابعتلي كود على الإيميل</button></div><div class="two" style="margin-top:8px"><input id="r_code" inputmode="numeric" placeholder="الكود" aria-label="الكود" dir="ltr"><input id="r_pw" type="password" placeholder="كلمة سر جديدة" aria-label="كلمة سر جديدة" dir="ltr" autocomplete="new-password"></div><div class="row" style="margin-top:8px"><button class="btn" id="r_ok" type="button">تغيير كلمة السر</button></div></div></div>
+<div class="two"><label>الاسم<input id="f_name"></label><label>المسمى الوظيفي<input id="f_title"></label></div>
+<div class="two"><label>الشركة<input id="f_co"></label><label>الشكل<select id="f_tpl"><option value="1">Signature أسود</option><option value="2">Classic عاجي</option><option value="3">Bold بشريط لون</option></select></label></div>
+<div class="two"><label>الموبايل<input id="f_phone" dir="ltr" inputmode="tel"></label><label>واتساب (رقم)<input id="f_wa" dir="ltr" inputmode="tel"></label></div>
+<div class="two"><label>الإيميل<input id="f_email" dir="ltr" inputmode="email"></label><label>الموقع<input id="f_web" dir="ltr"></label></div>
+<div class="two"><label>لينكدإن (رابط)<input id="f_li" dir="ltr"></label><label>إنستجرام (يوزر)<input id="f_ig" dir="ltr"></label></div>
+<label>فيسبوك (رابط)<input id="f_fb" dir="ltr"></label>
+<label>نبذة عنك (About)<textarea id="f_bio" rows="3" maxlength="600" style="direction:rtl;font:inherit;min-height:80px"></textarea></label>
+<label>المهارات (افصل بينها بفاصلة)<input id="f_skills"></label>
+<div class="two"><label>رابط السيرة الذاتية CV<input id="f_cv" dir="ltr" placeholder="رابط Google Drive أو PDF"></label><label>صورتك<input id="f_photo" type="file" accept="image/*" style="padding-top:10px"></label></div>
+<div class="note">روابط إضافية (اسم الزرار + الرابط)</div>
+<div class="two"><input id="f_l1" placeholder="اسم الزرار" aria-label="اسم الزرار 1"><input id="f_u1" dir="ltr" placeholder="https://" aria-label="رابط 1"></div>
+<div class="two"><input id="f_l2" placeholder="اسم الزرار" aria-label="اسم الزرار 2"><input id="f_u2" dir="ltr" placeholder="https://" aria-label="رابط 2"></div>
+<div class="two"><input id="f_l3" placeholder="اسم الزرار" aria-label="اسم الزرار 3"><input id="f_u3" dir="ltr" placeholder="https://" aria-label="رابط 3"></div>
+<div class="two"><label>لون مخصص<input id="f_cc" type="color" value="#e8ff3a" style="padding:2px;min-height:46px"></label><label style="align-content:end"><span><input id="f_showqr" type="checkbox" checked style="min-height:auto"> إظهار QR على الكارت</span></label></div>
+<div><div class="note">لون الكارت</div><div class="sw"><button type="button" data-c="#e8ff3a" class="on" aria-label="أصفر"></button><button type="button" data-c="#5bb8e8" aria-label="أزرق"></button><button type="button" data-c="#e0343b" aria-label="أحمر"></button><button type="button" data-c="#f5f2ea" aria-label="عاجي"></button></div></div>
+<input id="f_hp" name="website_hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<div class="row" style="margin:0"><button class="btn" id="reg" type="button">سجّل كارتي</button></div><p class="note" id="msg"></p><div id="res" class="resbox" style="display:none"></div>
+<p class="note">نموذج تجريبي: من غير ربط الشيت مفيش حاجة بتتحفظ. الـQR حقيقي ويفتح رابط الموقع.</p></form>
+<div><div class="tabs" id="tabs"><button class="on" data-t="p_card" type="button">الكارت</button><button data-t="p_sig" type="button">إمضاء إيميل</button><button data-t="p_bg" type="button">خلفية زووم</button><button data-t="p_qr" type="button">QR</button></div>
+<div class="tp on" id="p_card"><div class="phone" style="margin:0 auto"><div id="ph2"></div></div></div>
+<div class="tp" id="p_sig"><div class="prev" id="sigprev"></div><p class="note">انسخ الكود والصقه في إعدادات الإمضاء في جيميل أو أوتلوك.</p><textarea id="sigcode" readonly></textarea><div class="row" style="margin-top:8px"><button class="btn" id="sigcopy" type="button">نسخ الكود</button></div></div>
+<div class="tp" id="p_bg"><canvas id="bgc" width="1280" height="720"></canvas><div class="row"><button class="btn" id="bgdl" type="button">تحميل الصورة</button></div><p class="note">خلفية لمكالمات Zoom وTeams وMeet بنفس بياناتك.</p></div>
+<div class="tp" id="p_qr"><div class="phone" style="margin:0 auto;background:#fff"><div id="qrbig" style="background:#fff;padding:10px"></div></div><div class="row" style="margin-top:8px"><button class="btn" id="qrdl" type="button">تحميل QR (SVG)</button></div><p class="note">يفتح رابط الكارت، وينفع يتطبع على الكارت الورقي. لكارت NFC: اكتب نفس الرابط على الشريحة بتطبيق NFC Tools المجاني.</p></div>
+</div></div></section>
+<section><h2>المميزات</h2><p class="sub">أخدنا أحسن ما في HiHello وBlinq وPopl وLinq، بس على خطة مجانية.</p><div class="feat" id="feat"></div>
+<div class="row"><a class="btn" href="https://wa.me/201026832972?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%B7%D9%84%D8%A8%20%D9%83%D8%A7%D8%B1%D8%AA%20NFC%20%D8%B1%D9%82%D9%85%D9%8A" target="_blank" rel="noopener">اطلب كارتك على واتساب</a> <a class="btn ghost" href="../">موقع Inspity</a></div></section>
+<footer><span>© Inspity — Your Vision. Our Signature.</span><span>نموذج تجريبي</span></footer></div></div>
+<script src="qr.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
