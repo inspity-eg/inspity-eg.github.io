@@ -122,7 +122,7 @@ render();
 var qid=new URLSearchParams(location.search).get("id");
 if(qid&&API_URL){$("all").style.display="none";$("only").style.display="block";cardId=qid;
  fetch(API_URL+"?id="+encodeURIComponent(qid)).then(function(r){return r.json()}).then(function(j){
-  if(j.ok){S=fromCard(j.card);document.title=(S.name||"")+" | Inspity";render()}
+  if(j.ok){S=fromCard(j.card);document.title=(S.name||"")+" | NFC";render()}
   else $("ph3").innerHTML='<p style="text-align:center">الكارت مش موجود.</p>'})
  .catch(function(){$("ph3").innerHTML='<p style="text-align:center">تعذر تحميل الكارت.</p>'})}
 else if(API_URL){var sv=null;try{sv=JSON.parse(localStorage.getItem("inspity_card")||"null")}catch(e){}
