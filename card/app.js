@@ -63,7 +63,7 @@ document.querySelectorAll("#tabs button").forEach(function(b){b.onclick=function
 $("tog").onclick=function(){document.body.classList.toggle("light")};
 $("sigcopy").onclick=function(){var t=$("sigcode");t.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}$("sigcopy").textContent=ok?"Copied":"Select the code and copy it"};
 $("bgdl").onclick=function(){try{var a=document.createElement("a");a.href=$("bgc").toDataURL("image/png");a.download="zoom-background.png";document.body.appendChild(a);a.click();a.remove()}catch(e){}};
-var msg=function(t){$("msg").textContent=t};
+var msg=function(t){$("msg").textContent=t;$("amsg").textContent=t};
 function payload(){return {name:S.name,title:S.title,company:S.co,phone:S.phone,email:S.email,web:S.web,color:S.color,template:S.tpl,whatsapp:S.wa,linkedin:S.li,instagram:S.ig,facebook:S.fb,bio:S.bio,skills:S.skills,cv:S.cv,links:JSON.stringify([1,2,3].map(function(i){return{l:S['l'+i],u:S['u'+i]}}).filter(function(x){return x.l&&x.u})),photo:S.photo,showqr:S.showqr,website_hp:$("f_hp").value}}
 function copyTxt(t,btn){var ta=document.createElement("textarea");ta.value=t;ta.className="hp";document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}ta.remove();btn.textContent=ok?"Copied":"Copy manually"}
 function showRes(){var pub=location.href.split("?")[0].split("#")[0]+"?id="+cardId;
@@ -72,7 +72,7 @@ function showRes(){var pub=location.href.split("?")[0].split("#")[0]+"?id="+card
  $("res").querySelector(".c1").onclick=function(e){copyTxt(pub,e.target)}}
 function store(v){try{if(v)localStorage.setItem("inspity_card",JSON.stringify(v));else localStorage.removeItem("inspity_card")}catch(e){}}
 function setMode(m,email){mode=m;
- $("auth").style.display=m==="in"?"none":"block";$("acct").style.display=m==="in"?"flex":"none";
+ $("land").style.display=m==="in"?"none":"block";$("build").style.display=m==="in"?"block":"none";$("acct").style.display=m==="in"?"flex":"none";$("btn_new").style.display=m==="new"?"inline-flex":"none";$("newf").style.display=m==="new"?"grid":"none";
  $("t_new").classList.toggle("on",m==="new");$("t_login").classList.toggle("on",m==="login");
  $("btn_login").style.display=m==="login"?"inline-flex":"none";$("forgot").style.display=m==="login"?"inline":"none";$("a_note").style.display=m==="new"?"block":"none";
  $("reg").style.display=m==="login"?"none":"inline-flex";$("reg").textContent=m==="in"?"Save changes":"Create my card";
@@ -81,8 +81,9 @@ $("t_new").onclick=function(){setMode("new")};$("t_login").onclick=function(){se
 $("forgot").onclick=function(){$("resetbox").style.display="block"};
 function pwOk(pw){return String(pw).length>=8}
 function enter(j,email){token=j.token;cardId=j.id;store({id:j.id,token:j.token,email:email});setMode("in",email);showRes();render()}
-$("reg").onclick=function(){
+function doReg(){
  if(!API_URL){msg("Demo mode: the Google Sheet connection is not active, nothing was saved.");return}
+ if(mode!=="in"){var em0=$("a_email").value.trim();S={name:$("a_name").value.trim(),title:"",co:"",phone:$("a_phone").value.trim(),wa:"",email:em0,web:"",li:"",ig:"",fb:"",color:"#5bb8e8",tpl:"1",bio:"",skills:"",cv:"",photo:"",showqr:"1",l1:"",u1:"",l2:"",u2:"",l3:"",u3:""}}
  if(!S.name.trim()||digits(S.phone).length<7){msg("Enter your name and a valid mobile number.");return}
  if(S.email&&!/^\S+@\S+\.\S+$/.test(S.email)){msg("The card email looks wrong.");return}
  var o=payload();
@@ -91,13 +92,15 @@ $("reg").onclick=function(){
   if(!/^\S+@\S+\.\S+$/.test(em)){msg("Enter a valid account email.");return}
   if(!pwOk(pw)){msg("Password must be at least 8 characters.");return}
   o.type="register";o.login=em;o.password=pw}
- $("reg").disabled=true;msg("Saving...");
- post(o).then(function(j){$("reg").disabled=false;
-  if(j.ok){if(o.type==="register"){$("a_pw").value="";enter(j,o.login);msg("Account created and card saved.")}else{render();msg("Changes saved.")}}
+ $("reg").disabled=true;$("btn_new").disabled=true;msg("Saving...");
+ post(o).then(function(j){$("reg").disabled=false;$("btn_new").disabled=false;
+  if(j.ok){if(o.type==="register"){$("a_pw").value="";fill();enter(j,o.login);msg("Account created and card saved.")}else{render();msg("Changes saved.")}}
   else if(j.error==="exists")msg("This email is already registered. Use the Log in tab.");
   else if(j.error==="session"){token=null;store(null);setMode("login");msg("Session expired, please log in again.")}
   else msg("Something went wrong, please try again.")})
- .catch(function(){$("reg").disabled=false;msg("Connection error.")})};
+ .catch(function(){$("reg").disabled=false;$("btn_new").disabled=false;msg("Connection error.")})}
+$("reg").onclick=doReg;$("btn_new").onclick=doReg;
+$("h_new").onclick=function(){setMode("new")};$("h_login").onclick=function(){setMode("login")};
 $("btn_login").onclick=function(){
  if(!API_URL){msg("Demo mode: the Google Sheet connection is not active.");return}
  var em=$("a_email").value.trim(),pw=$("a_pw").value;if(!em||!pw){msg("Enter your email and password.");return}
