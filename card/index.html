@@ -3,22 +3,23 @@
 <div id="only" style="display:none"><div class="phone" style="margin:40px auto"><div id="ph3"></div></div></div>
 <div id="all">
 <header class="nav"><div class="logo">INSP<b>I</b>TY NFC</div><button class="tog" id="tog" type="button">Light / Dark</button></header>
-<div class="hero"><div><div class="eyebrow">NFC + DIGITAL CARD</div><h1>Your card opens with <em>one tap</em></h1><p class="lead">A printed NFC card from Inspity and a digital page you can update any time: your numbers, links, QR code, email signature and Zoom background, all from the same details.</p><div class="row"><a class="btn" href="#build">Try your card</a><a class="btn ghost" href="#how">How it works</a></div></div>
-<div class="phone"><div id="ph"></div></div></div>
-<section><h2>Features</h2><p class="sub">The best of HiHello, Blinq, Popl and Linq, on a free plan.</p><div class="feat" id="feat"></div>
+<div id="land">
+<div class="hero"><div class="scene" aria-hidden="true"><div class="s-card"><i></i><b>NFC</b></div><div class="s-wave"><u></u><u></u><u></u></div><div class="s-phone"><div class="s-d d1 av"></div><div class="s-d d2"></div><div class="s-d d3"></div><div class="s-d d4"></div><div class="s-d d5"></div><div class="s-d d6 bt"></div></div></div>
+<div class="eyebrow">NFC + DIGITAL CARD</div><h1>Your card opens with <em>one tap</em></h1><p class="lead">A printed NFC card from Inspity and a digital page you can update any time. Create your free account to build your card.</p>
+<div class="row"><a class="btn" href="#auth" id="h_new">Create account</a><a class="btn ghost" href="#auth" id="h_login">Log in</a></div>
+<div id="auth" class="resbox authbox"><div class="tabs" style="margin-bottom:10px"><button type="button" id="t_new" class="on">New account</button><button type="button" id="t_login">Log in</button></div>
+<div class="two"><label>Account email<input id="a_email" type="email" dir="ltr" autocomplete="username"></label><label>Password<input id="a_pw" type="password" dir="ltr" autocomplete="current-password"></label></div>
+<div class="two" id="newf"><label>Your name<input id="a_name" autocomplete="name"></label><label>Mobile<input id="a_phone" dir="ltr" inputmode="tel" autocomplete="tel"></label></div><p class="note" id="a_note">Password must be at least 8 characters. It is stored hashed and salted, never as plain text.</p>
+<div class="row" style="margin-top:8px;justify-content:center"><button class="btn" id="btn_new" type="button">Create account</button><button class="btn" id="btn_login" type="button" style="display:none">Log in</button><a href="#" id="forgot" style="display:none;align-self:center" onclick="return false">Forgot password?</a></div>
+<div id="resetbox" style="display:none;margin-top:10px"><div class="row" style="margin:0"><button class="btn ghost" id="r_send" type="button">Email me a code</button></div><div class="two" style="margin-top:8px"><input id="r_code" inputmode="numeric" placeholder="Code" aria-label="Code" dir="ltr"><input id="r_pw" type="password" placeholder="New password" aria-label="New password" dir="ltr" autocomplete="new-password"></div><div class="row" style="margin-top:8px"><button class="btn" id="r_ok" type="button">Change password</button></div></div><p class="note" id="amsg" style="text-align:center;margin:8px 0 0"></p></div>
+</div>
+<div id="ph" style="display:none"></div>
+<section id="feat_s"><h2>Features</h2><p class="sub">The best of HiHello, Blinq, Popl and Linq, on a free plan.</p><div class="feat" id="feat"></div>
 <div class="row"><a class="btn" href="https://wa.me/201026832972?text=I%20would%20like%20to%20order%20a%20digital%20NFC%20card" target="_blank" rel="noopener">Order your card on WhatsApp</a> <a class="btn ghost" href="../">Inspity website</a></div></section>
-<section id="how"><h2>How it works</h2><p class="sub">Three steps and your card is ready.</p><div class="grid3">
-<div class="cell"><div class="n">1</div><h4>Design your page</h4><p>Enter your details, pick a style and colour, and see the card live.</p></div>
-<div class="cell"><div class="n">2</div><h4>We print your NFC card</h4><p>A physical card with your company logo, linked to your page.</p></div>
-<div class="cell"><div class="n">3</div><h4>Tap it on any phone</h4><p>Your page opens instantly, and the client can save your number or send you their details.</p></div></div></section>
-<section id="build"><h2>Try your card</h2><p class="sub">Type your details and the card changes right away.</p>
+</div>
+<section id="build" style="display:none"><h2>Your card</h2><p class="sub">Edit your details and the card updates right away.</p>
 <div class="builder"><form onsubmit="return false">
 <div id="acct" class="resbox" style="display:none;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="note">Signed in as: <b id="acct_email" dir="ltr"></b></span><span class="row" style="margin:0"><input id="cp_pw" type="password" autocomplete="new-password" placeholder="New password" style="min-height:40px;width:150px"><button class="btn ghost" id="cp_ok" type="button" style="min-height:40px">Change</button><button class="btn ghost" id="logout" type="button" style="min-height:40px">Log out</button></span></div>
-<div id="auth" class="resbox"><div class="tabs" style="margin-bottom:10px"><button type="button" id="t_new" class="on">New account</button><button type="button" id="t_login">Log in</button></div>
-<div class="two"><label>Account email (for login only, not shown on the card)<input id="a_email" type="email" dir="ltr" autocomplete="username"></label><label>Password<input id="a_pw" type="password" dir="ltr" autocomplete="current-password"></label></div>
-<p class="note" id="a_note">Password must be at least 8 characters. It is stored hashed and salted, never as plain text.</p>
-<div class="row" style="margin-top:8px"><button class="btn" id="btn_login" type="button" style="display:none">Log in</button><a href="#build" id="forgot" style="display:none;align-self:center" onclick="return false">Forgot password?</a></div>
-<div id="resetbox" style="display:none;margin-top:10px"><div class="row" style="margin:0"><button class="btn ghost" id="r_send" type="button">Email me a code</button></div><div class="two" style="margin-top:8px"><input id="r_code" inputmode="numeric" placeholder="Code" aria-label="Code" dir="ltr"><input id="r_pw" type="password" placeholder="New password" aria-label="New password" dir="ltr" autocomplete="new-password"></div><div class="row" style="margin-top:8px"><button class="btn" id="r_ok" type="button">Change password</button></div></div></div>
 <div class="two"><label>Name<input id="f_name"></label><label>Job title<input id="f_title"></label></div>
 <div class="two"><label>Company<input id="f_co"></label><label>Style<select id="f_tpl"><option value="1">Signature (black)</option><option value="2">Classic (ivory)</option><option value="3">Bold (colour stripe)</option></select></label></div>
 <div class="two"><label>Mobile<input id="f_phone" dir="ltr" inputmode="tel"></label><label>WhatsApp (number)<input id="f_wa" dir="ltr" inputmode="tel"></label></div>
@@ -36,7 +37,7 @@
 <div><div class="note">Card colour</div><div class="sw"><button type="button" data-c="#5bb8e8" class="on" aria-label="Light blue"></button><button type="button" data-c="#e0343b" aria-label="Red"></button><button type="button" data-c="#f5f2ea" aria-label="Ivory"></button></div></div>
 <input id="f_hp" name="website_hp" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
 <div class="row" style="margin:0"><button class="btn" id="reg" type="button">Create my card</button></div><p class="note" id="msg"></p><div id="res" class="resbox" style="display:none"></div>
-<p class="note">Prototype: without the Sheet connection nothing is saved. The QR code is real and opens the site link.</p></form>
+</form>
 <div><div class="tabs" id="tabs"><button class="on" data-t="p_card" type="button">Card</button><button data-t="p_sig" type="button">Email signature</button><button data-t="p_bg" type="button">Zoom background</button><button data-t="p_qr" type="button">QR</button></div>
 <div class="tp on" id="p_card"><div class="phone" style="margin:0 auto"><div id="ph2"></div></div></div>
 <div class="tp" id="p_sig"><div class="prev" id="sigprev"></div><p class="note">Copy the code and paste it into your signature settings in Gmail or Outlook.</p><textarea id="sigcode" readonly></textarea><div class="row" style="margin-top:8px"><button class="btn" id="sigcopy" type="button">Copy code</button></div></div>
@@ -44,5 +45,5 @@
 <div class="tp" id="p_qr"><div class="phone" style="margin:0 auto;background:#fff"><div id="qrbig" style="background:#fff;padding:10px"></div></div><div class="row" style="margin-top:8px"><button class="btn" id="qrdl" type="button">Download QR (SVG)</button></div><p class="note">Opens your card link and can be printed on a paper card. For an NFC card: write the same link to the chip with the free NFC Tools app.</p></div>
 </div></div></section>
 
-<footer><span>© Inspity — Your Vision. Our Signature.</span><span>Prototype</span></footer></div></div>
+<footer><span>© Inspity — Your Vision. Our Signature.</span><span>inspity-eg.github.io</span></footer></div></div>
 <script src="qr.js"></script><script src="config.js"></script><script src="app.js"></script></body></html>
